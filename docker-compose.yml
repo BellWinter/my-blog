@@ -1,0 +1,33 @@
+services:
+
+  mysql:
+    image: mysql:8.0
+    container_name: wordpress-mysql
+
+    environment:
+      MYSQL_DATABASE: wordpress
+      MYSQL_USER: wpuser
+      MYSQL_PASSWORD: Chen0926.
+      MYSQL_ROOT_PASSWORD: chen0926.
+
+    volumes:
+      - ./mysql:/var/lib/mysql
+
+  wordpress:
+    image: wordpress
+    container_name: wordpress-app
+
+    ports:
+      - "8080:80"
+
+    environment:
+      WORDPRESS_DB_HOST: mysql
+      WORDPRESS_DB_USER: wpuser
+      WORDPRESS_DB_PASSWORD: Chen0926.
+      WORDPRESS_DB_NAME: wordpress
+
+    depends_on:
+      - mysql
+
+    volumes:
+      - ./wordpress:/var/www/html

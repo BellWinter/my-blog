@@ -1,0 +1,4 @@
+mysql/
+wordpress/
+*.log
+.DS_Store
