@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bellwinter.blog.mapper.TagMapper">
+
+    <!-- 文章的标签列表 -->
+    <select id="selectPostTags" resultType="map">
+        SELECT t.id, t.slug, t.name
+        FROM tags t
+        JOIN post_tags pt ON pt.tag_id = t.id
+        WHERE pt.post_id = #{postId}
+        ORDER BY t.name
+    </select>
+
+    <!-- 全部标签（带已发布文章计数） -->
+    <select id="selectAllTags" resultType="map">
+        SELECT t.id, t.slug, t.name,
+               (SELECT COUNT(*) FROM post_tags pt
+                JOIN posts p ON p.id = pt.post_id
+                WHERE pt.tag_id = t.id AND p.status = 'published') AS post_count
+        FROM tags t
+        ORDER BY t.name ASC
+    </select>
+
+</mapper>

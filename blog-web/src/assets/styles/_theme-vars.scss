@@ -1,0 +1,47 @@
+// ============================================================
+// 黑金主题 CSS 变量定义（全局，不被 scoped 样式处理）
+// 必须在 global.scss 引入；主题切换靠 <html data-theme>
+// ============================================================
+
+:root,
+[data-theme='dark'] {
+  --bg-void: #07070a;
+  --bg-deep: #0c0c12;
+  --bg-panel: #14141c;
+  --gold-300: #f5d78e;
+  --gold-400: #e3b84c;
+  --gold-500: #c9a227;
+  --gold-600: #9c7a1a;
+  --text-hi: #f5f2ea;
+  --text-mid: #b3ac9c;
+  --text-low: #7a7568;
+  --glow: rgba(227, 184, 76, 0.35);
+  --border-gold: rgba(201, 162, 39, 0.4);
+  --border-gold-soft: rgba(201, 162, 39, 0.2);
+  --gold-gradient: linear-gradient(135deg, #e3b84c 0%, #f5d78e 45%, #c9a227 100%);
+  --gold-gradient-text: linear-gradient(135deg, #e3b84c, #f5d78e 45%, #c9a227);
+  --nav-bg: rgba(7, 7, 10, 0.9);
+  --grid-line: rgba(201, 162, 39, 0.05);
+  --font-serif-blackgold: 'Noto Serif SC', 'Songti SC', 'STSong', serif;
+  --font-mono-blackgold: 'JetBrains Mono', 'SF Mono', 'Fira Code', 'Consolas', monospace;
+}
+
+[data-theme='light'] {
+  --bg-void: #f7f5ef;
+  --bg-deep: #efece2;
+  --bg-panel: #ffffff;
+  --gold-300: #a87f1a;
+  --gold-400: #b8860b;
+  --gold-500: #c9a227;
+  --gold-600: #d4b356;
+  --text-hi: #1c1b16;
+  --text-mid: #4a463c;
+  --text-low: #8a8474;
+  --glow: rgba(184, 134, 11, 0.18);
+  --border-gold: rgba(169, 131, 22, 0.35);
+  --border-gold-soft: rgba(169, 131, 22, 0.18);
+  --gold-gradient: linear-gradient(135deg, #b8860b 0%, #d4a63c 45%, #8a6d1d 100%);
+  --gold-gradient-text: linear-gradient(135deg, #a87f1a, #b8860b 45%, #8a6d1d);
+  --nav-bg: rgba(255, 255, 255, 0.92);
+  --grid-line: rgba(169, 131, 22, 0.06);
+}

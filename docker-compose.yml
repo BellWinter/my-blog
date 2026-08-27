@@ -1,33 +1,45 @@
+# ============================================================
+# Nuxt CMS - 复用服务器上已有的 wordpress-mysql
+# 部署到: /root/nuxt-cms
+# 网络: 加入 wordpress-project_default,与 wordpress-mysql 同网段
+# 数据库: 在 wordpress-mysql 内新建 nuxtcms 库 + nuxtcms 用户
+#
+# ⚠️ 端口选择 3001:
+#   服务器上 one-api 容器已占用 3000,本服务改用 3001
+#   Nginx 反代到 127.0.0.1:3001
+# ============================================================
+version: "3.8"
+
 services:
-
-  mysql:
-    image: mysql:8.0
-    container_name: wordpress-mysql
-
-    environment:
-      MYSQL_DATABASE: wordpress
-      MYSQL_USER: wpuser
-      MYSQL_PASSWORD: Chen0926.
-      MYSQL_ROOT_PASSWORD: chen0926.
-
-    volumes:
-      - ./mysql:/var/lib/mysql
-
-  wordpress:
-    image: wordpress
-    container_name: wordpress-app
-
+  nuxt:
+    build:
+      context: ./app
+      dockerfile: Dockerfile
+      args:
+        # 构建期需要 JWT_SECRET（nuxt.config.ts fail-fast 校验）
+        JWT_SECRET: ${JWT_SECRET:?JWT_SECRET must be set in .env}
+    container_name: nuxt-cms-app
+    restart: unless-stopped
     ports:
-      - "8080:80"
-
+      # 仅监听本机 127.0.0.1,由宿主机 Nginx 反代
+      # 注意:3000 已被 one-api 占用,这里用 3001
+      - "127.0.0.1:3001:3000"
     environment:
-      WORDPRESS_DB_HOST: mysql
-      WORDPRESS_DB_USER: wpuser
-      WORDPRESS_DB_PASSWORD: Chen0926.
-      WORDPRESS_DB_NAME: wordpress
+      # 连接同网络的 wordpress-mysql 容器
+      NUXT_DB_HOST: wordpress-mysql
+      NUXT_DB_PORT: 3306
+      NUXT_DB_NAME: ${DB_NAME:-nuxtcms}
+      NUXT_DB_USER: ${DB_USER:-nuxtcms}
+      NUXT_DB_PASSWORD: ${DB_PASSWORD:-ChangeMeInEnv}
+      NUXT_PUBLIC_SITE_NAME: ${SITE_NAME:-我的博客}
+      NUXT_PUBLIC_SITE_URL: ${SITE_URL:-https://bellwinter.top}
+      JWT_SECRET: ${JWT_SECRET:-please-change-this-secret}
+      NODE_ENV: production
+    networks:
+      # 关键:加入 wordpress 项目的网络,才能用容器名直连 wordpress-mysql
+      - wp-network
 
-    depends_on:
-      - mysql
-
-    volumes:
-      - ./wordpress:/var/www/html
+networks:
+  wp-network:
+    name: wordpress-project_default
+    external: true

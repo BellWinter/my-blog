@@ -1,0 +1,55 @@
+spring:
+  application:
+    name: blog-server
+  profiles:
+    active: dev
+
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+
+server:
+  port: 8080
+
+# MyBatis-Plus
+mybatis-plus:
+  mapper-locations: classpath*:mapper/**/*.xml
+  type-aliases-package: com.bellwinter.blog.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-not-delete-value: 0
+      logic-delete-value: 1
+
+# Swagger / OpenAPI
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+  default-flat-param-object: true
+
+# 项目自定义配置
+blog:
+  jwt:
+    # 生产环境必须通过环境变量 JWT_SECRET 覆盖
+    secret: ${JWT_SECRET:dev-only-secret-please-change-in-production-0123456789abcdef}
+    # 过期时间：7 天（毫秒）
+    expiration: 604800000
+  security:
+    # 放行路径（无需认证），逗号分隔（@Value String[] 注入不支持 YAML 列表）
+    ignore-urls: /api/health,/api/auth/visitor/login,/api/auth/visitor/enter,/api/auth/admin/login,/api/guestbook/**,/api/blog/**,/api/stars/**,/swagger-ui.html,/swagger-ui/**,/v3/api-docs/**,/favicon.ico,/error
+  cache:
+    # 文章列表/分类/标签/设置缓存时长（秒）
+    posts-ttl: 300
+
+logging:
+  level:
+    com.bellwinter.blog: info

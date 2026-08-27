@@ -1,0 +1,58 @@
+// ============================================================
+// 设计变量（SCSS 版，同时输出为 CSS 变量供组件使用）
+// 与原 Nuxt 项目 main.css 保持完全一致
+// ============================================================
+
+// 颜色
+$color-bg: #ffffff;
+$color-bg-soft: #f7f7f5;
+$color-bg-card: #ffffff;
+$color-text: #1a1a1a;
+$color-text-soft: #6b6b6b;
+$color-text-muted: #9a9a9a;
+$color-border: #e8e8e6;
+$color-primary: #3d5afe;
+$color-primary-hover: #2940d9;
+$color-primary-soft: #eef0ff;
+
+// 圆角
+$radius-sm: 6px;
+$radius-md: 10px;
+$radius-lg: 16px;
+
+// 字体
+$font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+$font-serif: 'Georgia', 'Songti SC', serif;
+$font-mono: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+
+// 阴影
+$shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+$shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+$shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.12);
+
+// 布局
+$max-width: 1120px;
+
+// CSS 变量输出（供 scoped style / 内联使用）
+:root {
+  --color-bg: #{$color-bg};
+  --color-bg-soft: #{$color-bg-soft};
+  --color-bg-card: #{$color-bg-card};
+  --color-text: #{$color-text};
+  --color-text-soft: #{$color-text-soft};
+  --color-text-muted: #{$color-text-muted};
+  --color-border: #{$color-border};
+  --color-primary: #{$color-primary};
+  --color-primary-hover: #{$color-primary-hover};
+  --color-primary-soft: #{$color-primary-soft};
+  --radius-sm: #{$radius-sm};
+  --radius-md: #{$radius-md};
+  --radius-lg: #{$radius-lg};
+  --font-sans: #{$font-sans};
+  --font-serif: #{$font-serif};
+  --font-mono: #{$font-mono};
+  --shadow-sm: #{$shadow-sm};
+  --shadow-md: #{$shadow-md};
+  --shadow-lg: #{$shadow-lg};
+  --max-width: #{$max-width};
+}

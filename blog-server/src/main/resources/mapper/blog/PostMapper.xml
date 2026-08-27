@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bellwinter.blog.mapper.PostMapper">
+
+    <!-- 已发布文章 + 过滤条件片段（分类/标签） -->
+    <sql id="PublishedWhere">
+        p.status = 'published' AND p.published_at &lt;= NOW()
+        <if test="categoryId != null">
+            AND p.category_id = #{categoryId}
+        </if>
+        <if test="tagSlug != null and tagSlug != ''">
+            AND EXISTS (
+                SELECT 1 FROM post_tags pt
+                JOIN tags t ON t.id = pt.tag_id
+                WHERE pt.post_id = p.id AND t.slug = #{tagSlug}
+            )
+        </if>
+    </sql>
+
+    <!-- 文章列表字段（联表） -->
+    <sql id="PostListColumns">
+        p.id, p.slug, p.title, p.excerpt, p.cover_image, p.views, p.is_featured,
+        DATE_FORMAT(p.published_at, '%Y-%m-%d %H:%i') AS published_at,
+        c.name AS category_name, c.slug AS category_slug,
+        u.display_name AS author_name
+    </sql>
+
+    <!-- 分页查询已发布文章 -->
+    <select id="selectPublishedPosts" resultType="map">
+        SELECT <include refid="PostListColumns"/>
+        FROM posts p
+        LEFT JOIN categories c ON c.id = p.category_id
+        LEFT JOIN users u ON u.id = p.author_id
+        WHERE <include refid="PublishedWhere"/>
+        ORDER BY p.is_featured DESC, p.published_at DESC
+        LIMIT #{limit} OFFSET #{offset}
+    </select>
+
+    <!-- 已发布文章总数 -->
+    <select id="countPublishedPosts" resultType="long">
+        SELECT COUNT(*)
+        FROM posts p
+        WHERE <include refid="PublishedWhere"/>
+    </select>
+
+    <!-- 单篇文章详情（按 slug） -->
+    <select id="selectPostBySlug" resultType="map">
+        SELECT p.id, p.slug, p.title, p.excerpt, p.content, p.cover_image, p.views,
+               p.is_featured, p.category_id, p.author_id,
+               DATE_FORMAT(p.published_at, '%Y-%m-%d %H:%i') AS published_at,
+               c.name AS category_name, c.slug AS category_slug,
+               u.display_name AS author_name
+        FROM posts p
+        LEFT JOIN categories c ON c.id = p.category_id
+        LEFT JOIN users u ON u.id = p.author_id
+        WHERE p.slug = #{slug} AND p.status = 'published' AND p.published_at &lt;= NOW()
+        LIMIT 1
+    </select>
+
+    <!-- 浏览量 +1 -->
+    <update id="incrementViews">
+        UPDATE posts SET views = views + 1 WHERE id = #{id}
+    </update>
+
+    <!-- 搜索已发布文章 -->
+    <select id="searchPosts" resultType="map">
+        SELECT <include refid="PostListColumns"/>
+        FROM posts p
+        LEFT JOIN categories c ON c.id = p.category_id
+        LEFT JOIN users u ON u.id = p.author_id
+        WHERE p.status = 'published' AND p.published_at &lt;= NOW()
+          AND (p.title LIKE CONCAT('%', #{keyword}, '%')
+               OR p.excerpt LIKE CONCAT('%', #{keyword}, '%')
+               OR p.content LIKE CONCAT('%', #{keyword}, '%'))
+        ORDER BY p.published_at DESC
+        LIMIT #{limit} OFFSET #{offset}
+    </select>
+
+    <!-- 搜索结果总数 -->
+    <select id="countSearchResults" resultType="long">
+        SELECT COUNT(*)
+        FROM posts p
+        WHERE p.status = 'published' AND p.published_at &lt;= NOW()
+          AND (p.title LIKE CONCAT('%', #{keyword}, '%')
+               OR p.excerpt LIKE CONCAT('%', #{keyword}, '%')
+               OR p.content LIKE CONCAT('%', #{keyword}, '%'))
+    </select>
+
+</mapper>

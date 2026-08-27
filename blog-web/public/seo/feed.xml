@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Bellwinter.top · Winter's Blog</title>
+    <link>https://bellwinter.top</link>
+    <description>Winter 的个人数字档案 · 技术随笔 · 星空足迹</description>
+    <language>zh-cn</language>
+    <atom:link href="https://bellwinter.top/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>"今日访客恒为 0"的排障：MySQL UNION 的 collation 陷阱</title>
+      <link>https://bellwinter.top/posts/mysql-union-collation-trap</link>
+      <guid>https://bellwinter.top/posts/mysql-union-collation-trap</guid>
+      <pubDate>Thu, 06 Aug 2026 04:49:00 +0000</pubDate>
+      <description>统计条"今日访客"恒为 0，排障发现是 MySQL UNION 跨表 collation 不一致，且 Spring 全局异常处理器把 SQL 错误吞掉返回了旧缓存值。</description>
+    </item>
+    <item>
+      <title>记一次 Vite 构建崩溃：SFC 里内联 svg 的隐藏雷区</title>
+      <link>https://bellwinter.top/posts/vite-svg-raw-import-fix</link>
+      <guid>https://bellwinter.top/posts/vite-svg-raw-import-fix</guid>
+      <pubDate>Thu, 06 Aug 2026 04:49:00 +0000</pubDate>
+      <description>SFC 模板内联 SVG 在 build 阶段触发 vite:build-import-analysis 解析失败，用 ?raw 导入 + v-html 渲染彻底解决，附完整排查思路。</description>
+    </item>
+    <item>
+      <title>后台"孤儿页面"事故：新增页面为什么三件套一个都不能少</title>
+      <link>https://bellwinter.top/posts/admin-orphan-page-trilogy</link>
+      <guid>https://bellwinter.top/posts/admin-orphan-page-trilogy</guid>
+      <pubDate>Thu, 06 Aug 2026 04:49:00 +0000</pubDate>
+      <description>新增后台页面只写了组件没注册路由和菜单，成了访问不到、bug 永不暴露的"孤儿页面"。组件+路由+菜单三件套缺一不可。</description>
+    </item>
+  </channel>
+</rss>

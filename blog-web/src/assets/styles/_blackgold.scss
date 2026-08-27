@@ -1,0 +1,44 @@
+// ============================================================
+// 黑金主题设计变量（v2 · 支持深浅色主题切换）
+// 仅作用于 BlackGoldHome 及其子组件，不影响现有站点样式
+//
+// 主题机制：
+// - SCSS 变量仅保留「结构类」值（圆角/字体/间距），
+//   所有颜色值改为引用 CSS 自定义属性（var(--xxx)）
+// - 颜色实际值定义在 assets/styles/_theme-vars.scss（全局，
+//   在 global.scss 引入，不被 scoped 处理），
+//   在 :root（暗色默认）与 [data-theme="light"]（亮色覆盖）
+// - 主题切换：<html data-theme="light|dark">，全局变量自动切换，
+//   所有组件（即使 scoped）无需任何改动即跟随主题
+// ============================================================
+
+// 颜色（引用 CSS 变量 → 主题切换自动生效）
+$bg-void:    var(--bg-void);     // 页面最底
+$bg-deep:    var(--bg-deep);     // 深区/卡片内
+$bg-panel:   var(--bg-panel);    // 面板
+$gold-300:   var(--gold-300);    // 高光
+$gold-400:   var(--gold-400);    // 主金
+$gold-500:   var(--gold-500);    // 深金描边
+$gold-600:   var(--gold-600);    // 暗金
+$text-hi:    var(--text-hi);     // 主文字
+$text-mid:   var(--text-mid);    // 次文字
+$text-low:   var(--text-low);    // 弱文字
+
+// 辉光与边框
+$glow:       var(--glow);
+$border-gold: var(--border-gold);
+$border-gold-soft: var(--border-gold-soft);
+
+// 渐变
+$gold-gradient: var(--gold-gradient);
+$gold-gradient-text: var(--gold-gradient-text);
+
+// 圆角
+$radius-bg: 14px;
+$radius-md: 10px;
+
+// 字体（黑金区专用，正文沿用系统栈，标题可用衬线）
+// 实际值定义在 _theme-vars.scss（全局 :root）
+$font-serif: var(--font-serif-blackgold);
+$font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+$font-mono: var(--font-mono-blackgold);
